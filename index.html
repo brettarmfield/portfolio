@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brett Armfield - Photography Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Trebuchet MS', Verdana, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: #ffffff;
+            padding: 20px 40px;
+            z-index: 1000;
+            border-bottom: 1px solid #eee;
+        }
+
+        header nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-decoration: none;
+            color: #000;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #666;
+        }
+
+        /* Masthead */
+        .masthead {
+            margin-top: 80px;
+            padding: 100px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+        }
+
+        .masthead h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .masthead p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .galleries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .gallery-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            background-color: #f5f5f5;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-card-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-card-content {
+            padding: 20px;
+            background: #ffffff;
+        }
+
+        .gallery-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .gallery-card p {
+            font-size: 14px;
+            color: #999;
+        }
+
+        /* Gallery Page */
+        .gallery-page {
+            margin-top: 80px;
+            padding: 40px;
+        }
+
+        .gallery-back {
+            display: inline-block;
+            margin-bottom: 40px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .gallery-back:hover {
+            color: #666;
+        }
+
+        .gallery-page h1 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .gallery-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-image-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            background-color: #f5f5f5;
+        }
+
+        .gallery-image-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .gallery-image-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-image-caption {
+            padding: 12px;
+            background: #f9f9f9;
+            font-size: 13px;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #f5f5f5;
+            padding: 40px;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+            margin-top: 60px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            header nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .masthead {
+                padding: 60px 20px;
+                margin-top: 100px;
+            }
+
+            .masthead h1 {
+                font-size: 32px;
+            }
+
+            .container {
+                padding: 40px 20px;
+            }
+
+            .galleries-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">BRETT ARMFIELD</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#galleries">Galleries</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="home-page">
+        <section class="masthead">
+            <h1>Highlights</h1>
+            <p>A collection of photography from around the world</p>
+        </section>
+
+        <div class="container">
+            <h2 id="galleries" style="font-size: 28px; font-weight: 300; margin-bottom: 10px;">All Albums</h2>
+            <div class="galleries-grid" id="galleries-list"></div>
+        </div>
+    </div>
+
+    <div id="gallery-page" style="display: none;">
+        <div class="gallery-page">
+            <a href="index.html" class="gallery-back">← Back to Home</a>
+            <h1 id="gallery-title"></h1>
+            <div class="gallery-images" id="gallery-images"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Brett Armfield. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const galleries = [
+            {
+                id: '2019-canada-thailand-hamo',
+                name: '2019 Canada & Thailand',
+                displayName: '2019 Canada & Thailand'
+            },
+            {
+                id: '2017-sa',
+                name: '2017 South Africa',
+                displayName: '2017 South Africa'
+            },
+            {
+                id: 'south-africa',
+                name: 'South Africa',
+                displayName: 'South Africa'
+            },
+            {
+                id: '2014-global',
+                name: '2014 Global',
+                displayName: '2014 Global'
+            },
+            {
+                id: '2021-into-van-life',
+                name: '2021 Van Life',
+                displayName: '2021 Van Life'
+            },
+            {
+                id: 'italy-europe',
+                name: 'Italy & Europe',
+                displayName: 'Italy & Europe'
+            },
+            {
+                id: 'lockdown-1',
+                name: 'Lockdown',
+                displayName: 'Lockdown'
+            },
+            {
+                id: '2017-us',
+                name: '2017 USA',
+                displayName: '2017 USA'
+            },
+            {
+                id: 'australia',
+                name: 'Australia',
+                displayName: 'Australia'
+            }
+        ];
+
+        // Load galleries list
+        function loadGalleriesList() {
+            const list = document.getElementById('galleries-list');
+            galleries.forEach(gallery => {
+                const card = document.createElement('div');
+                card.className = 'gallery-card';
+                card.style.cursor = 'pointer';
+                card.onclick = () => loadGallery(gallery.id);
+                
+                const img = document.createElement('img');
+                img.src = `portfolio-data/${gallery.id}/image-1.jpg`;
+                img.alt = gallery.displayName;
+                img.className = 'gallery-card-image';
+                
+                const content = document.createElement('div');
+                content.className = 'gallery-card-content';
+                content.innerHTML = `
+                    <h3>${gallery.displayName}</h3>
+                    <p>Click to view gallery</p>
+                `;
+                
+                card.appendChild(img);
+                card.appendChild(content);
+                list.appendChild(card);
+            });
+        }
+
+        // Load individual gallery
+        async function loadGallery(galleryId) {
+            const gallery = galleries.find(g => g.id === galleryId);
+            if (!gallery) return;
+
+            // Hide home, show gallery
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('gallery-page').style.display = 'block';
+            document.getElementById('gallery-title').textContent = gallery.displayName;
+
+            // Load images
+            const imagesContainer = document.getElementById('gallery-images');
+            imagesContainer.innerHTML = '';
+
+            // Try to load images (we'll load up to 50)
+            for (let i = 1; i <= 50; i++) {
+                const img = document.createElement('img');
+                img.src = `portfolio-data/${gallery.id}/image-${i}.jpg`;
+                img.style.display = 'none';
+
+                // Check if image exists
+                img.onload = () => {
+                    const item = document.createElement('div');
+                    item.className = 'gallery-image-item';
+                    
+                    const imgTag = document.createElement('img');
+                    imgTag.src = `portfolio-data/${gallery.id}/image-${i}.jpg`;
+                    imgTag.alt = `Image ${i}`;
+                    
+                    const caption = document.createElement('div');
+                    caption.className = 'gallery-image-caption';
+                    caption.textContent = `Image ${i}`;
+                    
+                    item.appendChild(imgTag);
+                    item.appendChild(caption);
+                    imagesContainer.appendChild(item);
+                };
+
+                img.onerror = () => {
+                    // Image doesn't exist, stop trying
+                    if (i === 1) {
+                        imagesContainer.innerHTML = '<p>No images found</p>';
+                    }
+                };
+
+                // Add a test image
+                document.body.appendChild(img);
+            }
+        }
+
+        // Go back to home
+        window.goHome = function() {
+            document.getElementById('home-page').style.display = 'block';
+            document.getElementById('gallery-page').style.display = 'none';
+        };
+
+        // Initialize
+        loadGalleriesList();
+    </script>
+</body>
+</html>
